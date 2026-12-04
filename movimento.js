@@ -82,7 +82,6 @@
     const aneis = $('.orbita > circle').slice(1, 3);
     gsap.to(aneis[0], { rotation: 360, svgOrigin: '260 262', duration: 150, repeat: -1, ease: 'none' });
     gsap.to(aneis[1], { rotation: -360, svgOrigin: '260 262', duration: 220, repeat: -1, ease: 'none' });
-    gsap.to($('.orbita > circle')[3], { scale: 1.07, svgOrigin: '260 262', duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     gsap.to('.orbita .no', { y: i => (i % 2 ? -9 : 9), duration: 2.8, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: { each: 0.35, from: 'random' } });
 
     gsap.to('.hero', { '--gy': '14%', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
