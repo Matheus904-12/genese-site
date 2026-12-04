@@ -48,7 +48,7 @@ p { margin: 0 0 14px; }
 .topbar { position: sticky; top: 0; z-index: 20; background: rgb(245 247 253 / .9); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
 .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; text-decoration: none; font: 600 1.35rem/1 var(--sans); color: var(--forest); letter-spacing: -.03em; }
-.brand img { width: 34px; height: 34px; }
+.brand img { height: 34px; width: auto; }
 .nav { display: flex; gap: 6px; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; color: var(--muted); font-size: .97rem; font-weight: 500; position: relative; }
 .nav a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 8px; height: 2px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .18s ease; }
@@ -219,7 +219,7 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 32px; }
 .rodape { display: grid; gap: 36px; margin-bottom: 40px; }
 @media (min-width: 800px) { .rodape { grid-template-columns: 1.6fr 1fr 1fr; } }
 .rodape .grande { display: inline-flex; align-items: center; gap: 14px; font: 600 2rem/1 var(--sans); letter-spacing: -.03em; color: var(--forest); text-decoration: none; }
-.rodape .grande img { width: 52px; height: 52px; }
+.rodape .grande img { height: 52px; width: auto; }
 .rodape p { color: var(--muted); max-width: 34ch; margin-top: 16px; }
 .rodape h4 { font: 700 .74rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--forest-2); margin: 0 0 12px; }
 .rodape a.l { display: flex; align-items: center; min-height: 40px; text-decoration: none; }
@@ -255,7 +255,7 @@ html.lenis, html.lenis body { height: auto; }
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Gênese, início"><img src="/logo.svg" alt="" width="34" height="34">Gênese</a>
+    <a class="brand" href="/" aria-label="Gênese, início"><img src="/logo-completo.svg" alt="Gênese" width="136" height="34"></a>
     <nav class="nav" aria-label="Seções">
       <a href="#como">Como funciona</a>
       <a href="#contexto">Contexto</a>
@@ -481,7 +481,7 @@ html.lenis, html.lenis body { height: auto; }
   <div class="wrap">
     <div class="rodape">
       <div>
-        <a class="grande" href="/"><img src="/logo.svg" alt="" width="52" height="52">Gênese</a>
+        <a class="grande" href="/"><img src="/logo-completo.svg" alt="Gênese" width="210" height="52"></a>
         <p>Plataforma de produtos digitais. Software que nasce do contexto.</p>
       </div>
       <div>
