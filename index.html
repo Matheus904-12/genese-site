@@ -68,6 +68,8 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: 
 h3 { font-size: 1.15rem; line-height: 1.3; margin: 0 0 8px; letter-spacing: -.005em; }
 p { margin: 0 0 14px; }
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+@media (min-width: 900px) { .grid--tres { grid-template-columns: repeat(3, 1fr); } }
+.stack { margin-top: 16px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
 .card p { color: var(--muted); margin: 0; font-size: .98rem; }
 .tag { display: block; font-size: .78rem; letter-spacing: .1em; color: var(--accent); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
@@ -207,7 +209,7 @@ footer a { text-underline-offset: 4px; }
       <p class="eyebrow">03 · Como trabalhamos</p>
       <h2>Escolhas que dá para conferir no produto.</h2>
       <p class="sec-lead">Nada de promessa solta. Cada ponto abaixo é uma decisão que já está no código ou na documentação do Pontual.</p>
-      <div class="grid">
+      <div class="grid grid--tres">
         <div class="card"><span class="tag">B/01</span><h3>Entrevista antes de código</h3><p>O Pontual saiu de conversas com MEIs, registradas no repositório. A dor veio do cliente, não do palpite.</p></div>
         <div class="card"><span class="tag">B/02</span><h3>IA com revisão humana</h3><p>A IA preenche campos e sugere texto. Quem decide e envia é sempre a pessoa.</p></div>
         <div class="card"><span class="tag">B/03</span><h3>Dinheiro fora do nosso caixa</h3><p>O Pix é montado com a chave do cliente. Não somos instituição de pagamento nem passamos por cima disso.</p></div>
