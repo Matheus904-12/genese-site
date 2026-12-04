@@ -112,11 +112,12 @@
     gsap.from('.tile', { y: 64, opacity: 0, scale: 0.95, duration: 0.95, ease: 'power3.out', stagger: 0.13, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.bento', start: 'top 82%' } });
 
     gsap.from('.prod > div > *', { y: 32, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1, scrollTrigger: { trigger: '.prod', start: 'top 78%' } });
-    gsap.from('.zap', { y: 90, rotate: 3, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.prod', start: 'top 78%' } });
-    gsap.from('.zap .balao, .zap .pix', { y: 16, opacity: 0, duration: 0.7, stagger: 0.35, delay: 0.7, scrollTrigger: { trigger: '.prod', start: 'top 78%' } });
-    gsap.to('.zap', { yPercent: -5, ease: 'none', scrollTrigger: { trigger: '.prod', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from('.palco', { y: 90, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.prod', start: 'top 78%' } });
+    gsap.from('.palco__celular', { y: 70, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.18, delay: 0.6, scrollTrigger: { trigger: '.prod', start: 'top 78%' } });
+    gsap.to('.palco', { yPercent: -4, ease: 'none', scrollTrigger: { trigger: '.prod', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.from('.futuro', { y: 30, opacity: 0, duration: 0.8, scrollTrigger: { trigger: '.futuro', start: 'top 92%' } });
 
+    gsap.from('.faq-lado > *', { y: 34, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.faq-grid', start: 'top 80%' } });
     gsap.from('details', { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.09, scrollTrigger: { trigger: '.faq', start: 'top 85%' } });
 
     gsap.from('.faixa-final', { y: 70, scale: 0.94, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.faixa-final', start: 'top 88%' } });
