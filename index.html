@@ -86,7 +86,7 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 
 /* hero */
 .hero { position: relative; overflow: hidden; padding: clamp(40px, 7vw, 96px) 0 clamp(56px, 8vw, 104px); isolation: isolate; }
-.hero::before { content: ""; position: absolute; z-index: -1; right: -12%; top: var(--gy, -8%); width: 70%; aspect-ratio: 1; background: radial-gradient(closest-side, rgb(255 180 61 / .38), rgb(255 90 42 / .16) 55%, transparent 75%); }
+.hero::before { content: ""; position: absolute; z-index: -1; right: -12%; top: var(--gy, -14%); width: 56%; aspect-ratio: 1; background: radial-gradient(closest-side, rgb(255 180 61 / .38), rgb(255 90 42 / .16) 55%, transparent 75%); }
 .hero .wrap { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.05fr .95fr; gap: 40px; } }
 .lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); max-width: 50ch; margin: 0 0 34px; }
@@ -116,7 +116,7 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 .painel li::before { position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 .8rem var(--sans); }
 .painel--antes { background: transparent; border: 1.5px dashed #b9b19b; color: var(--muted); }
 .painel--antes h3 { color: var(--muted); }
-.painel--antes li::before { content: "×"; background: #e1dac6; color: #6b6556; font-size: 1.1rem; }
+.painel--antes li::before { content: "×"; background: #e1dac6; color: #4a4538; font-size: 1.1rem; }
 .painel--depois { background: var(--forest); color: #dbe8e1; box-shadow: var(--shadow); }
 .painel--depois h3 { color: #fff; }
 .painel--depois li::before { content: "✓"; background: var(--sprout); color: var(--forest); }
@@ -150,7 +150,7 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 .prod ul { list-style: none; margin: 22px 0 32px; padding: 0; display: grid; gap: 14px; }
 .prod li { padding-left: 34px; position: relative; color: #dbe8e1; }
 .prod li::before { content: ""; position: absolute; left: 0; top: .3em; width: 20px; height: 20px; border-radius: 6px; background: var(--sprout) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d2b22' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 12px no-repeat; }
-.zap { background: var(--paper); color: var(--text); border-radius: 26px; padding: 22px; max-width: 400px; width: 100%; margin-inline: auto; box-shadow: 0 40px 70px -30px rgb(0 0 0 .6); }
+.zap { background: var(--paper); color: var(--text); border-radius: 26px; padding: 22px; max-width: 400px; width: 100%; margin-inline: auto; box-shadow: 0 40px 70px -30px rgb(0 0 0 / .6); }
 .zap__topo { display: flex; justify-content: space-between; font: 700 .7rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
 .balao { background: var(--surface); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 14px 16px; font-size: .95rem; margin-bottom: 10px; }
 .pix { font: 600 .75rem ui-monospace, Menlo, monospace; color: var(--forest); word-break: break-all; background: rgb(201 242 77 / .45); border: 1.5px dashed var(--forest-2); border-radius: 10px; padding: 11px 12px; }
@@ -259,7 +259,7 @@ html.lenis, html.lenis body { height: auto; }
         <circle cx="260" cy="262" r="118" fill="none" stroke="#0d2b22" stroke-opacity=".3" stroke-width="1.6" stroke-dasharray="3 7" stroke-linecap="round"/>
         <circle cx="260" cy="262" r="214" fill="none" stroke="#0d2b22" stroke-opacity=".3" stroke-width="1.6" stroke-dasharray="3 7" stroke-linecap="round"/>
         <circle cx="260" cy="262" r="52" fill="url(#solzinho)"/>
-        <text x="260" y="269" text-anchor="middle" style="font-size:19px;fill:#fff">Contexto</text>
+        <text x="260" y="269" text-anchor="middle" style="font-size:19px;fill:#0d2b22">Contexto</text>
         <g class="no"><circle cx="260" cy="144" r="12" fill="#0d2b22"/><rect x="214" y="106" width="92" height="30" rx="15" fill="#fff" stroke="#e2dccb"/><text x="260" y="127" text-anchor="middle" style="font-size:17px">Notícias</text></g>
         <g class="no"><circle cx="362" cy="321" r="12" fill="#0d2b22"/><rect x="316" y="338" width="92" height="30" rx="15" fill="#fff" stroke="#e2dccb"/><text x="362" y="359" text-anchor="middle" style="font-size:17px">Mercado</text></g>
         <g class="no"><circle cx="158" cy="321" r="12" fill="#0d2b22"/><rect x="104" y="338" width="108" height="30" rx="15" fill="#fff" stroke="#e2dccb"/><text x="158" y="359" text-anchor="middle" style="font-size:17px">Atividade</text></g>
