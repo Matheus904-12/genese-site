@@ -106,15 +106,15 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 .etapa__ico { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; background: var(--sand); border: 1px solid var(--line); }
 .etapa__ico svg { width: 22px; height: 22px; fill: none; stroke: var(--forest); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .etapa p { color: var(--muted); font-size: .98rem; margin: 0 0 28px; }
-.etapa__saida { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px; background: var(--sand); font: 600 .8rem var(--sans); letter-spacing: .03em; color: var(--forest-2); }
-.etapa__saida::before { content: "→"; color: var(--coral-ink); }
+.etapa__saida { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; background: var(--sand); font: 600 .8rem var(--sans); letter-spacing: .03em; color: var(--forest-2); }
+.etapa__saida::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232438d6' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 13px no-repeat; box-shadow: 0 0 0 1px var(--line); }
 .etapa--final { background: var(--forest); border-color: var(--forest); }
 .etapa--final h3 { color: #fff; }
 .etapa--final p { color: #aeb8e0; }
 .etapa--final .etapa__n { background: linear-gradient(180deg, #c9f24d 10%, #5d7a0c 100%); -webkit-background-clip: text; background-clip: text; }
 .etapa--final .etapa__ico { background: var(--sprout); border-color: var(--sprout); }
 .etapa--final .etapa__saida { background: var(--sprout); color: var(--forest); }
-.etapa--final .etapa__saida::before { color: var(--forest); }
+.etapa--final .etapa__saida::before { background-color: var(--forest); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9f24d' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); box-shadow: none; }
 @media (min-width: 960px) { .etapa:not(:last-child)::after { content: "›"; position: absolute; z-index: 2; right: -28px; top: 36px; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 1px solid var(--line); display: grid; place-items: center; font-size: 1.4rem; line-height: 1; color: var(--coral-ink); padding-bottom: 3px; } }
 
 /* comparativo */
