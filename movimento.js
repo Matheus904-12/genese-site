@@ -76,13 +76,16 @@
       .from('.hero .lead', { y: 26, opacity: 0, duration: 0.8 }, '-=0.6')
       .from('.hero .actions .btn', { y: 22, opacity: 0, duration: 0.7, stagger: 0.1 }, '-=0.5')
       .from('.hero .sinal', { opacity: 0, duration: 0.6 }, '-=0.3')
-      .from('.orbita > circle, .orbita > text', { scale: 0.6, opacity: 0, svgOrigin: '260 262', duration: 1.2, stagger: 0.12 }, 0.2)
-      .from('.orbita .no', { opacity: 0, scale: 0.4, svgOrigin: '260 262', duration: 0.9, stagger: 0.12 }, 0.9);
+      .from('.orbita .card-fundo', { opacity: 0, duration: 0.8 }, 0.2)
+      .from('.orbita .aneis circle', { scale: 0.7, opacity: 0, svgOrigin: '300 260', duration: 1.2, stagger: 0.15 }, 0.5)
+      .from('.orbita .nucleo', { scale: 0.5, opacity: 0, svgOrigin: '300 260', duration: 1.1 }, 0.6)
+      .from('.orbita .fio', { opacity: 0, duration: 0.8, stagger: 0.06 }, 1)
+      .from('.orbita .in', { x: -40, opacity: 0, duration: 0.8, stagger: 0.12 }, 0.9)
+      .from('.orbita .out', { x: 40, opacity: 0, duration: 0.8, stagger: 0.12 }, 1.3);
 
-    const aneis = $('.orbita > circle').slice(1, 3);
-    gsap.to(aneis[0], { rotation: 360, svgOrigin: '260 262', duration: 150, repeat: -1, ease: 'none' });
-    gsap.to(aneis[1], { rotation: -360, svgOrigin: '260 262', duration: 220, repeat: -1, ease: 'none' });
-    gsap.to('.orbita .no', { y: i => (i % 2 ? -9 : 9), duration: 2.8, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: { each: 0.35, from: 'random' } });
+    // Fluxo contínuo de pontos nas linhas (de entrada para o núcleo, do núcleo para a saída). 160 = 10 ciclos de "4 12", sem emenda.
+    gsap.to('.orbita .fluxo', { strokeDashoffset: -160, duration: 6, repeat: -1, ease: 'none' });
+    gsap.to('.orbita .aneis', { rotation: 360, svgOrigin: '300 260', duration: 240, repeat: -1, ease: 'none' });
 
     gsap.to('.hero', { '--gy': '14%', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.orbita', { y: -50, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -97,8 +100,7 @@
       if (palavras.length) gsap.from(palavras, { yPercent: 115, duration: 1, ease: 'power4.out', stagger: 0.07, scrollTrigger: gatilho });
     });
 
-    gsap.fromTo('.tempo', { '--linha': 0 }, { '--linha': 1, ease: 'none', scrollTrigger: { trigger: '.tempo', start: 'top 80%', end: 'bottom 60%', scrub: true } });
-    gsap.from('.tempo li', { y: 56, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.2, scrollTrigger: { trigger: '.tempo', start: 'top 82%' } });
+    gsap.from('.etapa', { y: 64, opacity: 0, scale: 0.96, duration: 0.95, ease: 'power3.out', stagger: 0.16, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.etapas', start: 'top 82%' } });
 
     gsap.from('.painel--antes', { x: -70, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.versus', start: 'top 80%' } });
     gsap.from('.painel--depois', { x: 70, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.versus', start: 'top 80%' } });
