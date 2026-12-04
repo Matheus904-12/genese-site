@@ -102,8 +102,11 @@
 
     gsap.from('.etapa', { y: 64, opacity: 0, scale: 0.96, duration: 0.95, ease: 'power3.out', stagger: 0.16, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.etapas', start: 'top 82%' } });
 
-    gsap.from('.painel--antes', { x: -70, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.versus', start: 'top 80%' } });
-    gsap.from('.painel--depois', { x: 70, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.versus', start: 'top 80%' } });
+    // Em tela estreita os painéis entram de baixo: vindo de lado, o GSAP estica a página na horizontal.
+    const lado = matchMedia('(min-width: 860px)').matches ? 70 : 0;
+    const baixo = lado ? 0 : 50;
+    gsap.from('.painel--antes', { x: -lado, y: baixo, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.versus', start: 'top 80%' } });
+    gsap.from('.painel--depois', { x: lado, y: baixo, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.versus', start: 'top 80%' } });
     gsap.from('.painel--depois li', { x: 24, opacity: 0, duration: 0.7, ease: 'power2.out', stagger: 0.14, delay: 0.5, scrollTrigger: { trigger: '.versus', start: 'top 80%' } });
 
     gsap.from('.tile', { y: 64, opacity: 0, scale: 0.95, duration: 0.95, ease: 'power3.out', stagger: 0.13, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.bento', start: 'top 82%' } });
