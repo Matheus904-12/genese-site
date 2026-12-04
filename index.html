@@ -127,10 +127,10 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 .painel li::before { position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 .8rem var(--sans); }
 .painel--antes { background: transparent; border: 1.5px dashed #aab1cc; color: var(--muted); }
 .painel--antes h3 { color: var(--muted); }
-.painel--antes li::before { content: "×"; background: #dfe4f5; color: #343b57; font-size: 1.1rem; }
+.painel--antes li::before { content: ""; background: #dfe4f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23343b57' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E") center / 12px no-repeat; }
 .painel--depois { background: var(--forest); color: #d6dcf5; box-shadow: var(--shadow); }
 .painel--depois h3 { color: #fff; }
-.painel--depois li::before { content: "✓"; background: var(--sprout); color: var(--forest); }
+.painel--depois li::before { content: ""; background: var(--sprout) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e152f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 13px no-repeat; }
 
 /* plataforma: grade irregular com mockups */
 .bento { display: grid; gap: 16px; grid-template-columns: repeat(6, 1fr); }
