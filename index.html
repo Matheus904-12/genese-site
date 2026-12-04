@@ -4,27 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gênese — software que nasce do contexto</title>
-<meta name="description" content="A Gênese é uma plataforma que observa o mercado e as notícias, entende a atividade de cada negócio e propõe uma solução em software, na web e no aplicativo.">
-<meta name="theme-color" content="#f8f7fd">
+<meta name="description" content="A Gênese é uma plataforma que lê o mercado e as notícias, entende a atividade de cada negócio e propõe uma solução em software, na web e no aplicativo.">
+<meta name="theme-color" content="#f6f4ef">
 <meta property="og:title" content="Gênese — software que nasce do contexto">
-<meta property="og:description" content="Observamos o mercado, entendemos a atividade e propomos a solução. Primeiro produto no ar: Pontual.">
+<meta property="og:description" content="Lemos o mercado, entendemos a atividade e propomos a solução. Primeiro produto no ar: Pontual.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 :root {
   color-scheme: light;
-  --bg: hsl(250 45% 98%);
-  --surface: hsl(0 0% 100%);
-  --tint: hsl(250 60% 96%);
-  --line: hsl(250 30% 90%);
-  --text: hsl(250 45% 12%);
-  --muted: hsl(250 14% 36%);
-  --accent: hsl(250 78% 54%);
-  --accent-strong: hsl(250 80% 44%);
-  --accent-soft: hsl(250 90% 95%);
-  --lime: hsl(72 85% 58%);
-  --radius: 20px;
-  --shadow: 0 1px 2px hsl(250 40% 20% / .05), 0 18px 40px -22px hsl(250 60% 40% / .28);
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --sunken: #efece5;
+  --line: #e2ded5;
+  --ink: #0a0a0e;
+  --text: #1c1c22;
+  --muted: #55555e;
+  --faint: #7a7a83;
+  --mint: #3de598;
+  --blue: #4f8cff;
+  --violet: #8b5cf6;
+  --grad: linear-gradient(90deg, var(--mint), var(--blue) 55%, var(--violet));
+  --radius: 22px;
+  --shadow: 0 1px 2px rgb(10 10 14 / .04), 0 24px 48px -28px rgb(60 50 120 / .3);
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
@@ -32,106 +38,169 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 p { margin: 0 0 14px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
-.skip { position: absolute; left: 16px; top: -56px; background: var(--accent-strong); color: #fff; padding: 10px 16px; border-radius: 10px; z-index: 20; }
+em { font-style: italic; color: var(--faint); font-weight: 400; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+.skip { position: absolute; left: 16px; top: -56px; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; z-index: 30; }
 .skip:focus { top: 12px; }
-.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.wrap { width: min(1176px, 100% - 32px); margin-inline: auto; }
+.mono { font-family: var(--mono); }
 
 /* topo */
-.topbar { position: sticky; top: 0; z-index: 10; background: hsl(250 45% 98% / .92); border-bottom: 1px solid var(--line); }
-.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 700; font-size: 1.1rem; letter-spacing: .01em; }
-.brand img { width: 32px; height: 32px; }
-.nav { display: flex; gap: 6px; }
-.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; text-decoration: none; color: var(--muted); font-size: .96rem; transition: background .15s ease, color .15s ease; }
-.nav a:hover { background: var(--accent-soft); color: var(--accent-strong); }
+.topbar { position: sticky; top: 0; z-index: 20; background: rgb(246 244 239 / .9); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; text-decoration: none; font-weight: 600; font-size: 1.3rem; letter-spacing: -.02em; color: var(--ink); }
+.brand img { width: 34px; height: 34px; }
+.nav { display: flex; gap: 4px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; text-decoration: none; color: var(--muted); font-size: .96rem; transition: background .15s ease, color .15s ease; }
+.nav a:hover { background: var(--sunken); color: var(--ink); }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 0; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; width: 18px; height: 2px; background: var(--ink); box-shadow: 0 -6px 0 var(--ink), 0 6px 0 var(--ink); }
+.menu nav { position: absolute; right: 0; top: 52px; min-width: 220px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 8px; box-shadow: var(--shadow); display: grid; }
+.menu nav a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 10px; text-decoration: none; }
+.menu nav a:hover { background: var(--sunken); }
 
 /* botões */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); transition: background .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
-.btn:hover { border-color: var(--accent); box-shadow: 0 8px 22px -12px hsl(250 70% 50% / .5); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; font: 500 1rem var(--sans); text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease, background .15s ease; cursor: pointer; }
+.btn:hover { border-color: var(--ink); box-shadow: 0 10px 26px -14px rgb(10 10 14 / .5); }
 .btn:active { transform: translateY(1px); }
-.btn--primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
-.btn--primary:hover { background: hsl(250 80% 38%); border-color: hsl(250 80% 38%); }
-.btn--small { min-height: 44px; padding: 0 18px; font-size: .94rem; }
+.btn--ink { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn--ink:hover { background: #26262e; }
+.btn--grad { border: 0; background: var(--grad); color: var(--ink); font-weight: 600; }
+.btn--grad:hover { box-shadow: 0 14px 34px -14px rgb(79 140 255 / .8); }
+.btn--sm { min-height: 44px; padding: 0 20px; font-size: .94rem; }
+.arrow { width: 16px; height: 16px; }
 
 /* hero */
-.hero { position: relative; overflow: hidden; padding: clamp(48px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); background:
-  radial-gradient(60% 55% at 85% 20%, hsl(262 90% 90% / .8), transparent 70%),
-  radial-gradient(50% 50% at 8% 0%, hsl(225 100% 92% / .9), transparent 70%); }
-.hero .wrap { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.1fr .9fr; gap: 56px; } }
-.chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--surface); }
-.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 2px hsl(72 50% 40% / .35); }
-h1 { font-size: clamp(2.4rem, 6.2vw, 4.4rem); line-height: 1.03; letter-spacing: -.03em; margin: 24px 0 22px; text-wrap: balance; }
-h1 em { font-style: normal; color: var(--accent-strong); }
-.lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); max-width: 54ch; margin: 0 0 32px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.orb { width: min(440px, 80%); margin-inline: auto; filter: drop-shadow(0 40px 50px hsl(250 70% 50% / .28)); }
-
-/* números reais */
-.faixa { border-block: 1px solid var(--line); background: var(--surface); }
-.faixa dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-.faixa div { padding: 32px 16px; text-align: center; border-left: 1px solid var(--line); }
-.faixa div:first-child { border-left: 0; }
-.faixa dd { margin: 0; font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -.02em; color: var(--accent-strong); line-height: 1.1; }
-.faixa dt { margin-top: 8px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-@media (max-width: 640px) { .faixa div { border-left: 0; border-top: 1px solid var(--line); } .faixa div:first-child { border-top: 0; } }
+.hero { position: relative; overflow: hidden; text-align: center; padding: clamp(64px, 10vw, 132px) 0 clamp(64px, 9vw, 112px); isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background:
+  radial-gradient(46% 40% at 18% 8%, rgb(61 229 152 / .22), transparent 70%),
+  radial-gradient(46% 44% at 84% 6%, rgb(139 92 246 / .22), transparent 70%),
+  radial-gradient(50% 40% at 50% 100%, rgb(79 140 255 / .14), transparent 70%); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(circle, rgb(79 90 200 / .55) 1.4px, transparent 1.9px); background-size: 30px 30px; -webkit-mask-image: linear-gradient(180deg, transparent 6%, #000 38%, transparent 82%); mask-image: linear-gradient(180deg, transparent 6%, #000 38%, transparent 82%); opacity: .45; }
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; font: 500 .74rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: rgb(255 255 255 / .8); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 3px rgb(61 229 152 / .25); }
+h1 { font-size: clamp(2.6rem, 7.4vw, 5.4rem); font-weight: 500; line-height: 1.02; letter-spacing: -.038em; color: var(--ink); margin: 28px auto 26px; max-width: 15ch; text-wrap: balance; }
+.sub { background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 4px no-repeat; }
+.sub { background-image: var(--grad); background-size: 100% 5px; background-position: 0 96%; background-repeat: no-repeat; }
+.lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); max-width: 58ch; margin: 0 auto 36px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.nota { margin: 22px 0 0; font-size: .92rem; color: var(--faint); }
 
 /* seções */
-section { padding: clamp(56px, 8vw, 104px) 0; }
-.eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-strong); font-weight: 600; margin: 0 0 14px; }
-h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 18px; text-wrap: balance; }
-h3 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 8px; }
-.sec-lead { color: var(--muted); max-width: 62ch; margin: 0 0 40px; }
-.dois { display: grid; gap: 28px; }
-@media (min-width: 900px) { .dois { grid-template-columns: 1fr 1fr; gap: 64px; } }
-.dois p { color: var(--muted); }
-.dois p strong { color: var(--text); font-weight: 600; }
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
-.card p { color: var(--muted); margin: 0; font-size: .98rem; }
-.num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: .95rem; margin-bottom: 18px; font-variant-numeric: tabular-nums; }
-.passos .card:nth-child(2) { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); border-color: hsl(250 70% 80%); }
+section { padding: clamp(64px, 9vw, 128px) 0; }
+.label { display: flex; align-items: center; gap: 14px; font: 500 .74rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin: 0 0 22px; }
+.label::before { content: ""; width: 28px; height: 1px; background: var(--grad); }
+.center { text-align: center; }
+.center .label { justify-content: center; }
+h2 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); font-weight: 500; line-height: 1.08; letter-spacing: -.03em; color: var(--ink); margin: 0 0 20px; text-wrap: balance; }
+h3 { font-size: 1.18rem; font-weight: 500; line-height: 1.3; color: var(--ink); margin: 0 0 8px; letter-spacing: -.01em; }
+.sec-lead { color: var(--muted); max-width: 62ch; margin: 0 0 44px; font-size: 1.1rem; }
+.center .sec-lead { margin-inline: auto; }
 
-/* produto no ar */
-.produtos { background: var(--tint); border-block: 1px solid var(--line); }
-.prod-grid { display: grid; gap: 16px; }
-@media (min-width: 900px) { .prod-grid { grid-template-columns: 1.5fr 1fr; } }
-.pontual { display: flex; flex-direction: column; gap: 14px; padding: 32px; }
-.status { display: inline-flex; align-items: center; gap: 9px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.status i { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 2px hsl(72 50% 40% / .35); }
-.status--vazio i { background: transparent; border: 2px solid var(--accent); box-shadow: none; }
-.pontual h3 { font-size: 1.7rem; letter-spacing: -.01em; margin: 0; }
-.pontual ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--muted); }
-.pontual li { padding-left: 26px; position: relative; }
-.pontual li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-.pontual .btn { align-self: flex-start; margin-top: 8px; }
-.vazio { background: transparent; border-style: dashed; box-shadow: none; display: flex; flex-direction: column; gap: 10px; }
+/* problema: cenas */
+.cenas { display: grid; gap: 0; border-top: 1px solid var(--line); margin-bottom: 36px; }
+.cena { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.cena span { font: 500 .78rem var(--mono); letter-spacing: .12em; color: var(--faint); }
+.cena p { margin: 0; font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.35; color: var(--ink); letter-spacing: -.015em; max-width: 36ch; }
+.fecho { font-size: clamp(1.2rem, 2.4vw, 1.6rem); color: var(--ink); letter-spacing: -.015em; max-width: 40ch; }
+
+/* a gênese */
+.duas { display: grid; gap: 40px; align-items: start; }
+@media (min-width: 960px) { .duas { grid-template-columns: 1fr 1fr; gap: 72px; } }
+.duas > div:first-child p { color: var(--muted); }
+.duas .quote { font-size: 1.45rem; line-height: 1.35; color: var(--ink); font-style: italic; letter-spacing: -.015em; margin-top: 28px; }
+.celulas { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 560px) { .celulas { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+.card p { margin: 0; color: var(--muted); font-size: .98rem; }
+.ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: var(--sunken); border: 1px solid var(--line); margin-bottom: 34px; color: var(--ink); }
+.ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* benefícios */
+.beneficios { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .beneficios { grid-template-columns: 1fr; } }
+.tag { display: block; font: 500 .74rem var(--mono); letter-spacing: .14em; color: var(--faint); margin-bottom: 34px; }
+.largo { grid-column: 1 / -1; display: grid; gap: 20px; align-items: center; padding: 40px 36px; }
+@media (min-width: 900px) { .largo { grid-template-columns: 90px 1fr 1.2fr; gap: 28px; } .largo .tag { margin: 0; } }
+.largo h3 { font-size: 1.5rem; margin: 0; }
+
+/* prova */
+.faixa { border-block: 1px solid var(--line); background: var(--surface); padding: 0; }
+.faixa dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.faixa div { padding: 44px 28px; border-left: 1px solid var(--line); }
+.faixa div:first-child { border-left: 0; }
+.faixa dd { margin: 0; font-size: clamp(2.2rem, 4.6vw, 3.4rem); font-weight: 500; letter-spacing: -.03em; color: var(--ink); line-height: 1.05; }
+.faixa dt { margin-top: 12px; font-size: .96rem; color: var(--muted); max-width: 26ch; }
+@media (max-width: 700px) { .faixa div { border-left: 0; border-top: 1px solid var(--line); } .faixa div:first-child { border-top: 0; } }
+
+/* produto */
+.produto { background: var(--sunken); border-block: 1px solid var(--line); }
+.prod { display: grid; gap: 16px; }
+@media (min-width: 960px) { .prod { grid-template-columns: 1.55fr 1fr; } }
+.pontual { display: grid; gap: 32px; padding: clamp(28px, 4vw, 44px); align-items: center; }
+@media (min-width: 760px) { .pontual { grid-template-columns: 1.1fr .9fr; } }
+.status { display: inline-flex; align-items: center; gap: 10px; font: 500 .74rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.status i { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 3px rgb(61 229 152 / .25); }
+.status--vazio i { background: transparent; border: 2px solid var(--violet); box-shadow: none; }
+.pontual h3 { font-size: 2rem; letter-spacing: -.025em; }
+.pontual ul { list-style: none; margin: 18px 0 26px; padding: 0; display: grid; gap: 12px; color: var(--muted); }
+.pontual li { padding-left: 30px; position: relative; font-size: .98rem; }
+.pontual li::before { content: ""; position: absolute; left: 0; top: .3em; width: 18px; height: 18px; border-radius: 50%; background: rgb(61 229 152 / .18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 11px no-repeat; }
+.zap { background: var(--bg); border: 1px solid var(--line); border-radius: 22px; padding: 20px; max-width: 360px; width: 100%; margin-inline: auto; }
+.zap__topo { display: flex; justify-content: space-between; font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
+.balao { background: var(--surface); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 13px 15px; font-size: .93rem; margin-bottom: 10px; color: var(--text); }
+.pix { font: 500 .74rem var(--mono); color: var(--ink); word-break: break-all; background: rgb(61 229 152 / .14); border: 1px dashed rgb(20 140 90 / .5); border-radius: 10px; padding: 10px 12px; }
+.zap__rodape { margin: 12px 0 0; font-size: .8rem; color: var(--faint); }
+.vazio { background: transparent; border-style: dashed; box-shadow: none; display: flex; flex-direction: column; justify-content: center; }
+
+/* como entregamos */
+.entrega { display: grid; gap: 40px; align-items: start; }
+@media (min-width: 960px) { .entrega { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.lista li { display: flex; align-items: center; gap: 16px; padding: 20px 4px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.lista li .ok { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgb(61 229 152 / .2); border: 1px solid rgb(20 140 90 / .35); }
+.lista li .ok svg { width: 14px; height: 14px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.lista li span.pill { margin-left: auto; font: 500 .72rem var(--mono); color: var(--faint); border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; background: var(--surface); }
+.cta-card { padding: clamp(28px, 4vw, 40px); }
+.cta-card .label { margin-bottom: 18px; }
+.cta-card .big { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 500; letter-spacing: -.03em; color: var(--ink); line-height: 1.1; margin: 0 0 14px; }
+.eco { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 20px; }
+.eco .label { margin-bottom: 10px; }
+.eco div { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; color: var(--ink); border-bottom: 1px solid var(--line); }
+.eco small { font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.eco small.on { background: rgb(61 229 152 / .2); border-color: rgb(20 140 90 / .35); color: #0b5f3c; }
 
 /* faq */
-.faq { display: grid; gap: 10px; max-width: 820px; }
-details { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
-summary { cursor: pointer; list-style: none; padding: 20px 24px; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; min-height: 56px; align-items: center; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--accent-strong); font-size: 1.5rem; line-height: 1; }
-details[open] summary::after { content: "–"; }
-details p { padding: 0 24px 22px; color: var(--muted); margin: 0; }
+.faq { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 800px) { .faq { grid-template-columns: 1fr; } }
+.faq .card h3 { font-style: italic; font-weight: 400; color: var(--muted); padding-left: 16px; border-left: 2px solid var(--blue); margin-bottom: 18px; }
+.faq .card p { color: var(--text); }
 
 /* final */
-.final .box { border-radius: 28px; padding: clamp(36px, 6vw, 72px); text-align: center; border: 1px solid hsl(250 70% 85%); background:
-  radial-gradient(70% 90% at 50% 0%, hsl(262 90% 90% / .9), transparent 75%), var(--surface); box-shadow: var(--shadow); }
-.final h2 { margin-inline: auto; max-width: 20ch; }
-.final .sec-lead { margin-inline: auto; margin-bottom: 28px; }
-.final .actions { justify-content: center; }
-footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: .92rem; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-footer a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.ps { text-align: center; max-width: 640px; margin: 0 auto; }
+.ps .label { justify-content: center; }
+.ps p { font-size: 1.3rem; color: var(--muted); line-height: 1.5; }
+.final .box { max-width: 860px; margin: 0 auto 72px; text-align: center; border: 1px solid var(--line); border-radius: 30px; padding: clamp(40px, 6vw, 72px) 24px; background: radial-gradient(60% 70% at 50% 0%, rgb(139 92 246 / .14), transparent 70%), var(--surface); box-shadow: var(--shadow); }
+.anel { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 28px; padding: 3px; background: conic-gradient(var(--mint), var(--blue), var(--violet), var(--mint)); }
+.anel span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--surface); }
+.anel img { width: 40px; height: 40px; }
+.final h2 { max-width: 18ch; margin-inline: auto; }
 
-@media (max-width: 760px) {
-  .nav { display: none; }
-  .actions .btn { width: 100%; }
-  .orb { width: min(300px, 78%); }
-}
+footer { border-top: 1px solid var(--line); padding: 64px 0 32px; }
+.rodape { display: grid; gap: 40px; margin-bottom: 48px; }
+@media (min-width: 800px) { .rodape { grid-template-columns: 1.6fr 1fr 1fr; } }
+.rodape .grande { display: inline-flex; align-items: center; gap: 14px; font-size: 2.2rem; font-weight: 500; letter-spacing: -.03em; color: var(--ink); text-decoration: none; }
+.rodape .grande img { width: 48px; height: 48px; }
+.rodape p { color: var(--muted); max-width: 32ch; margin-top: 16px; }
+.rodape h4 { font: 500 .72rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
+.rodape a.l { display: flex; align-items: center; min-height: 40px; text-decoration: none; color: var(--ink); }
+.rodape a.l:hover { text-decoration: underline; text-underline-offset: 4px; }
+.base { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--faint); }
+
+@media (max-width: 860px) { .nav, .topbar > .wrap > .btn { display: none; } .menu { display: block; } }
+@media (max-width: 640px) { .actions .btn { width: 100%; } .cena { grid-template-columns: 56px 1fr; } .largo { padding: 28px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -140,107 +209,127 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; text-und
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Gênese, início"><img src="/logo.svg" alt="" width="32" height="32">Gênese</a>
+    <a class="brand" href="/" aria-label="Gênese, início"><img src="/logo.svg" alt="" width="34" height="34">Gênese</a>
     <nav class="nav" aria-label="Seções">
-      <a href="#o-que-e">O que é</a>
-      <a href="#como">Como funciona</a>
+      <a href="#problema">O problema</a>
+      <a href="#genese">A Gênese</a>
+      <a href="#principios">Princípios</a>
       <a href="#produto">Produto no ar</a>
-      <a href="#faq">Perguntas</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn--small btn--primary" href="https://pontual-pre-venda.netlify.app">Ver o Pontual</a>
+    <a class="btn btn--ink btn--sm" href="https://pontual-pre-venda.netlify.app">Ver o Pontual
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <details class="menu">
+      <summary aria-label="Abrir menu"></summary>
+      <nav aria-label="Seções (menu)">
+        <a href="#problema">O problema</a><a href="#genese">A Gênese</a><a href="#principios">Princípios</a><a href="#produto">Produto no ar</a><a href="#faq">FAQ</a>
+        <a href="https://pontual-pre-venda.netlify.app"><strong>Ver o Pontual →</strong></a>
+      </nav>
+    </details>
   </div>
 </header>
 
 <main id="conteudo">
   <div class="hero">
     <div class="wrap">
-      <div>
-        <span class="chip"><span class="dot" aria-hidden="true"></span>Plataforma de produtos</span>
-        <h1>Software que nasce do <em>contexto</em>.</h1>
-        <p class="lead">A Gênese observa o mercado e as notícias, entende a atividade de quem precisa de ajuda e propõe uma solução em software, na web e no aplicativo.</p>
-        <div class="actions">
-          <a class="btn btn--primary" href="#como">Como funciona</a>
-          <a class="btn" href="#produto">Ver o produto no ar</a>
+      <span class="chip"><span class="dot" aria-hidden="true"></span>Plataforma de produtos · Um produto no ar</span>
+      <h1>Software não nasce de tecnologia. <em>Nasce de contexto</em> e de <span class="sub">atividade real</span>.</h1>
+      <p class="lead">A Gênese lê o mercado e as notícias, entende como cada atividade funciona e propõe uma solução em software, na web e no aplicativo. Da observação ao produto no ar.</p>
+      <div class="actions">
+        <a class="btn btn--ink" href="#genese">Entender a Gênese</a>
+        <a class="btn" href="#produto">Ver o produto no ar
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <p class="nota">Já existe um produto em uso por clientes. Veja logo abaixo.</p>
+    </div>
+  </div>
+
+  <section id="problema">
+    <div class="wrap">
+      <p class="label">01 · O problema</p>
+      <h2>Ter software não é o mesmo que <em>ter a solução certa.</em></h2>
+      <p class="sec-lead">Quase todo mundo já passou por pelo menos uma destas situações.</p>
+      <div class="cenas">
+        <div class="cena"><span>Cena 01</span><p>Você pagou por uma ferramenta feita para outro tipo de negócio e passou meses adaptando a sua rotina a ela.</p></div>
+        <div class="cena"><span>Cena 02</span><p>Uma mudança no mercado chegou antes de qualquer software da sua área acompanhar.</p></div>
+        <div class="cena"><span>Cena 03</span><p>Você teve que escolher entre uma planilha que funciona e um sistema que ninguém usa.</p></div>
+        <div class="cena"><span>Cena 04</span><p>O software ignorou como o trabalho realmente acontece no dia a dia.</p></div>
+      </div>
+      <p class="fecho">Isso acontece quando o software nasce da tecnologia, e não da atividade. <em>A Gênese faz o caminho contrário.</em></p>
+    </div>
+  </section>
+
+  <section id="genese" style="padding-top:0">
+    <div class="wrap">
+      <p class="label">02 · A Gênese</p>
+      <div class="duas">
+        <div>
+          <h2>Uma plataforma que lê o contexto, <em>antes de escrever código.</em></h2>
+          <p>A Gênese é uma empresa de produtos digitais. Ela não começa por uma tecnologia da moda. Começa por uma atividade real, com os problemas e as limitações que ela tem hoje.</p>
+          <p>Para entender essa atividade, olhamos o que acontece no mercado e nas notícias. Daí sai uma solução em software, em formato de site ou aplicativo, desenhada para aquele trabalho específico.</p>
+          <p class="quote">Cada solução vira um produto. A Gênese é a casa de todos eles.</p>
+        </div>
+        <div class="celulas">
+          <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Observa</h3><p>Acompanha notícias e movimentos do mercado atual para ver onde uma atividade está travada ou mudando.</p></article>
+          <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Entende</h3><p>Mapeia a rotina de quem faz a atividade: o que faz hoje, onde perde tempo, o que precisa resolver.</p></article>
+          <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>Propõe</h3><p>Desenha uma solução para aquele problema, em vez de uma ferramenta genérica para todo mundo.</p></article>
+          <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/></svg></div><h3>Entrega</h3><p>Publica na web e no aplicativo, para o cliente usar no dia a dia, não só para ver numa apresentação.</p></article>
         </div>
       </div>
-      <svg class="orb" viewBox="0 0 400 400" role="img" aria-label="Ilustração: um centro com três produtos em órbita">
-        <defs>
-          <radialGradient id="esfera" cx="36%" cy="30%" r="75%">
-            <stop offset="0" stop-color="#ffffff"/>
-            <stop offset=".35" stop-color="#cfd6ff"/>
-            <stop offset=".7" stop-color="#9a8cff"/>
-            <stop offset="1" stop-color="#5b3fd8"/>
-          </radialGradient>
-          <radialGradient id="reflexo" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
-            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <circle cx="200" cy="200" r="168" fill="none" stroke="#8b7cf6" stroke-opacity=".35" stroke-width="2"/>
-        <circle cx="200" cy="200" r="124" fill="none" stroke="#8b7cf6" stroke-opacity=".18" stroke-width="2"/>
-        <circle cx="200" cy="200" r="86" fill="url(#esfera)"/>
-        <ellipse cx="172" cy="165" rx="30" ry="20" fill="url(#reflexo)"/>
-        <circle cx="200" cy="32" r="16" fill="#6a55e8"/>
-        <circle cx="345" cy="284" r="17" fill="#cff35a" stroke="#7a9a14" stroke-width="2"/>
-        <circle cx="55" cy="284" r="14" fill="#fff" stroke="#6a55e8" stroke-width="3"/>
-      </svg>
     </div>
-  </div>
+  </section>
 
-  <div class="faixa">
+  <section id="principios" style="padding-top:0">
+    <div class="wrap">
+      <p class="label">03 · Princípios</p>
+      <h2>Como a Gênese pensa, <em>antes de qualquer tela.</em></h2>
+      <p class="sec-lead">Seis ideias que guiam cada produto.</p>
+      <div class="beneficios">
+        <article class="card"><span class="tag">B/01</span><h3>Contexto antes de tela</h3><p>Nenhum produto começa em design ou código. Começa em entender a atividade e o momento do mercado.</p></article>
+        <article class="card"><span class="tag">B/02</span><h3>Uma atividade, uma solução</h3><p>Cada produto resolve o trabalho de um tipo de gente, com as palavras e a rotina dela.</p></article>
+        <article class="card"><span class="tag">B/03</span><h3>O mercado como radar</h3><p>Notícias e mudanças do setor entram na conversa desde o começo, não depois do lançamento.</p></article>
+        <article class="card"><span class="tag">B/04</span><h3>Web e aplicativo</h3><p>A solução vai para onde o cliente trabalha: no computador, no celular, ou nos dois.</p></article>
+        <article class="card"><span class="tag">B/05</span><h3>Produto no ar vale mais que promessa</h3><p>A Gênese mostra o que já funciona. Por isso o primeiro produto vem com clientes usando.</p></article>
+        <article class="card"><span class="tag">B/06</span><h3>Uma casa para vários produtos</h3><p>A plataforma foi pensada para abrigar mais de um produto, cada um para uma atividade diferente.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa" aria-label="Números reais">
     <div class="wrap">
       <dl>
-        <div><dd>1</dd><dt>Produto no ar, com clientes</dt></div>
-        <div><dd>Web + App</dd><dt>Formatos de entrega</dt></div>
-        <div><dd>Contexto</dd><dt>Ponto de partida de cada solução</dt></div>
+        <div><dd>1</dd><dt>produto no ar, com clientes usando</dt></div>
+        <div><dd>Web + App</dd><dt>formatos de entrega da plataforma</dt></div>
+        <div><dd>100%</dd><dt>das soluções começam por contexto, não por tecnologia</dt></div>
       </dl>
     </div>
-  </div>
-
-  <section id="o-que-e">
-    <div class="wrap dois">
-      <div>
-        <p class="eyebrow">01 · O que é a Gênese</p>
-        <h2>Uma plataforma que parte da realidade de quem vai usar.</h2>
-      </div>
-      <div>
-        <p><strong>A Gênese é uma empresa de produtos digitais.</strong> Ela não começa por uma tecnologia. Começa por uma atividade real, com os problemas e as limitações que ela tem hoje.</p>
-        <p>Para entender essa atividade, olhamos o que está acontecendo no mercado e nas notícias. A partir desse contexto, propomos uma solução em software, como site ou aplicativo, feita para aquele trabalho específico.</p>
-        <p>Cada solução vira um produto. A Gênese é a casa de todos eles.</p>
-      </div>
-    </div>
   </section>
 
-  <section id="como" style="padding-top:0">
+  <section id="produto" class="produto">
     <div class="wrap">
-      <p class="eyebrow">02 · Como funciona</p>
-      <h2>Do que está acontecendo à solução no ar.</h2>
-      <p class="sec-lead">Quatro etapas, sempre nessa ordem. O contexto vem antes de qualquer tela.</p>
-      <div class="grid passos">
-        <article class="card"><span class="num">01</span><h3>Observa</h3><p>Acompanha notícias e movimentos do mercado atual para identificar onde uma atividade está travada ou mudando.</p></article>
-        <article class="card"><span class="num">02</span><h3>Entende</h3><p>Mapeia a rotina de quem faz a atividade: o que fazem hoje, onde perdem tempo, o que precisam resolver.</p></article>
-        <article class="card"><span class="num">03</span><h3>Propõe</h3><p>Desenha uma solução em software para aquele problema específico, em vez de uma ferramenta genérica.</p></article>
-        <article class="card"><span class="num">04</span><h3>Entrega</h3><p>Publica a solução na web e no aplicativo, para o cliente usar no dia a dia.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="produto" class="produtos">
-    <div class="wrap">
-      <p class="eyebrow">03 · Produto no ar</p>
-      <h2>O primeiro produto da Gênese já tem clientes usando.</h2>
+      <p class="label">04 · Produto no ar</p>
+      <h2>O primeiro produto da Gênese <em>já tem clientes usando.</em></h2>
       <p class="sec-lead">Mais produtos estão em desenvolvimento. Quando estiverem prontos, entram aqui.</p>
-      <div class="prod-grid">
+      <div class="prod">
         <article class="card pontual">
-          <span class="status"><i aria-hidden="true"></i>No ar · clientes usando</span>
-          <h3>Pontual</h3>
-          <p style="color:var(--muted);margin:0">Cobrança por Pix e WhatsApp para MEI e autônomo. Quem vende a prazo deixa de cobrar na mão e deixa de esquecer.</p>
-          <ul>
-            <li>Cria a cobrança a partir de uma frase.</li>
-            <li>Agenda lembretes antes, no dia e depois do vencimento.</li>
-            <li>Entrega o Pix copia e cola com a chave de quem cobra.</li>
-          </ul>
-          <a class="btn btn--primary" href="https://pontual-pre-venda.netlify.app">Conhecer o Pontual</a>
+          <div>
+            <span class="status"><i aria-hidden="true"></i>No ar · clientes usando</span>
+            <h3>Pontual</h3>
+            <p style="margin:12px 0 0">Cobrança por Pix e WhatsApp para MEI e autônomo. Quem vende a prazo deixa de cobrar na mão e deixa de esquecer.</p>
+            <ul>
+              <li>Cria a cobrança a partir de uma frase.</li>
+              <li>Agenda lembretes antes, no dia e depois do vencimento.</li>
+              <li>Entrega o Pix copia e cola com a chave de quem cobra.</li>
+            </ul>
+            <a class="btn btn--grad" href="https://pontual-pre-venda.netlify.app">Conhecer o Pontual
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <figure class="zap" style="margin-block:0" aria-label="Exemplo ilustrativo de lembrete do Pontual">
+            <div class="zap__topo"><span>Lembrete · tom amigável</span><span>Exemplo</span></div>
+            <div class="balao">Oi, tudo bem? Passando para lembrar da cobrança de R$ 450,00 com vencimento no dia 27. Segue o Pix para facilitar:</div>
+            <div class="pix">00020126…5204000053039865802BR5909MEI DEMO…6304ABCD</div>
+            <figcaption class="zap__rodape">O Pix usa a chave de quem cobra. O Pontual não movimenta o dinheiro.</figcaption>
+          </figure>
         </article>
         <article class="card vazio">
           <span class="status status--vazio"><i aria-hidden="true"></i>Em desenvolvimento</span>
@@ -251,25 +340,61 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; text-und
     </div>
   </section>
 
-  <section id="faq">
+  <section id="entrega">
+    <div class="wrap entrega">
+      <div>
+        <p class="label">05 · Como entregamos</p>
+        <h2>Cada produto começa com <em>uma pergunta.</em></h2>
+        <p class="sec-lead" style="margin-bottom:28px">Qual atividade está mal atendida hoje, e o que mudou no mercado que torna isso urgente? A resposta define o produto.</p>
+        <ul class="lista">
+          <li><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 4 4 8-8"/></svg></span>Leitura de mercado e notícias<span class="pill">Contexto</span></li>
+          <li><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 4 4 8-8"/></svg></span>Entendimento da rotina da atividade<span class="pill">Descoberta</span></li>
+          <li><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 4 4 8-8"/></svg></span>Proposta de solução específica<span class="pill">Produto</span></li>
+          <li><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 4 4 8-8"/></svg></span>Interface para uso no dia a dia<span class="pill">UX/UI</span></li>
+          <li><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 4 4 8-8"/></svg></span>Aplicação web e aplicativo<span class="pill">Eng</span></li>
+        </ul>
+      </div>
+      <aside class="card cta-card">
+        <p class="label">Produtos da plataforma</p>
+        <p class="big">Veja a Gênese funcionando na prática.</p>
+        <p style="color:var(--muted)">O Pontual tem página própria, com todas as informações e o caminho para assinar.</p>
+        <a class="btn btn--grad" style="width:100%" href="https://pontual-pre-venda.netlify.app">Conhecer o Pontual
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="eco">
+          <p class="label">Ecossistema</p>
+          <div><span>Pontual</span><small class="on">No ar</small></div>
+          <div><span>Novos produtos</span><small>Em desenvolvimento</small></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow">04 · Perguntas</p>
-      <h2>O que costumam perguntar.</h2>
-      <div class="faq">
-        <details><summary>O que é a Gênese, em uma frase?</summary><p>Uma plataforma que entende o contexto de uma atividade, olhando mercado e notícias, e propõe uma solução em software para ela.</p></details>
-        <details><summary>A Gênese é uma agência?</summary><p>Não. A Gênese cria e mantém os próprios produtos. Cada um nasce de uma atividade que ela estudou.</p></details>
-        <details><summary>Que tipo de solução ela entrega?</summary><p>Soluções em web e em aplicativo, desenhadas para o trabalho específico de quem vai usar.</p></details>
-        <details><summary>Onde vejo um produto funcionando?</summary><p>No Pontual, o primeiro produto no ar. Ele tem uma página própria com todas as informações e o acesso para assinar.</p></details>
+      <p class="label">06 · FAQ</p>
+      <h2>Perguntas <em>que costumam aparecer.</em></h2>
+      <div class="faq" style="margin-top:36px">
+        <article class="card"><h3>“A Gênese é uma agência?”</h3><p>Não. A Gênese cria e mantém os próprios produtos. Cada um nasce de uma atividade que ela estudou.</p></article>
+        <article class="card"><h3>“O que é software com contexto?”</h3><p>Antes de desenhar, olhamos o que acontece no mercado e nas notícias e como a atividade funciona. A solução parte daí.</p></article>
+        <article class="card"><h3>“Que tipo de solução vocês entregam?”</h3><p>Soluções em web e em aplicativo, desenhadas para o trabalho específico de quem vai usar.</p></article>
+        <article class="card"><h3>“Já existe algum produto funcionando?”</h3><p>Sim. O Pontual, de cobrança por Pix e WhatsApp, é o primeiro produto no ar, com clientes usando.</p></article>
+        <article class="card"><h3>“Como acesso o Pontual?”</h3><p>Pela página de pré-venda, que reúne todas as informações e o caminho para assinar.</p></article>
+        <article class="card"><h3>“Vêm mais produtos por aí?”</h3><p>Vêm. Estão em desenvolvimento e entram aqui quando estiverem prontos.</p></article>
       </div>
     </div>
   </section>
 
   <section class="final" style="padding-top:0">
     <div class="wrap">
-      <div class="box">
-        <h2>Veja o que a Gênese já colocou no ar.</h2>
-        <p class="sec-lead">O Pontual tem página própria, com todas as informações e o caminho para assinar.</p>
-        <div class="actions"><a class="btn btn--primary" href="https://pontual-pre-venda.netlify.app">Conhecer o Pontual</a></div>
+      <div class="ps">
+        <p class="label">PS · Da Gênese</p>
+        <p>A Gênese é nova, e o que mostramos aqui é o que já está no ar. Se você chegou até aqui, comece pelo Pontual.</p>
+      </div>
+      <div class="box" style="margin-top:56px">
+        <div class="anel"><span><img src="/logo.svg" alt="" width="40" height="40"></span></div>
+        <h2>Veja o que a Gênese <em>já colocou no ar.</em></h2>
+        <div class="actions"><a class="btn btn--grad" href="https://pontual-pre-venda.netlify.app">Conhecer o Pontual
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
     </div>
   </section>
@@ -277,8 +402,24 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; text-und
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Gênese. Todos os direitos reservados.</span>
-    <a href="https://pontual-pre-venda.netlify.app">Pontual</a>
+    <div class="rodape">
+      <div>
+        <a class="grande" href="/"><img src="/logo.svg" alt="" width="48" height="48">Gênese</a>
+        <p>Plataforma de produtos digitais. Construímos a partir do contexto, para durar.</p>
+      </div>
+      <div>
+        <h4>Gênese</h4>
+        <a class="l" href="#problema">O problema</a>
+        <a class="l" href="#genese">A Gênese</a>
+        <a class="l" href="#principios">Princípios</a>
+        <a class="l" href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Produtos</h4>
+        <a class="l" href="https://pontual-pre-venda.netlify.app">Pontual</a>
+      </div>
+    </div>
+    <div class="base"><span>© 2026 Gênese</span><span>Software que nasce do contexto.</span></div>
   </div>
 </footer>
 </body>
