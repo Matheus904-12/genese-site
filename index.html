@@ -132,20 +132,39 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 .painel--depois h3 { color: #fff; }
 .painel--depois li::before { content: "✓"; background: var(--sprout); color: var(--forest); }
 
-/* plataforma: grade irregular */
+/* plataforma: grade irregular com mockups */
 .bento { display: grid; gap: 16px; grid-template-columns: repeat(6, 1fr); }
-.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 240px; }
-.tile p { color: var(--muted); margin: 0; max-width: 40ch; }
-.tile .ico { margin-top: auto; padding-top: 28px; }
-.tile svg.glifo { width: 44px; height: 44px; fill: none; stroke: var(--forest); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.t-web { grid-column: span 4; background: linear-gradient(135deg, #e6ebff, #cfd8ff); border-color: #c6d0fb; }
+.tile { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; min-height: 340px; padding: 34px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.tile__texto { position: relative; z-index: 1; }
+.tile h3 { margin-bottom: 10px; }
+.tile p { color: var(--muted); margin: 0; max-width: 34ch; }
+.rotulo { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; font: 700 .72rem var(--sans); letter-spacing: .12em; text-transform: uppercase; background: rgb(59 77 255 / .1); color: var(--coral-ink); margin-bottom: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.chips span { padding: 6px 13px; border-radius: 999px; background: rgb(255 255 255 / .75); border: 1px solid rgb(59 77 255 / .2); font: 600 .8rem var(--sans); color: var(--forest-2); }
+.arte { position: absolute; display: block; pointer-events: none; transition: transform .5s ease; }
+.tile:hover .arte { transform: translateY(-10px); }
+.t-web { grid-column: span 4; background: linear-gradient(135deg, #eef1ff, #d6ddff); border-color: #c6d0fb; }
+.t-web .tile__texto { max-width: 38%; }
+.t-web .arte { right: -26px; bottom: -96px; width: min(64%, 480px); filter: drop-shadow(0 26px 32px rgb(14 21 47 / .22)); }
 .t-app { grid-column: span 2; }
+.t-app .arte { left: 50%; margin-left: -92px; bottom: -190px; width: 184px; filter: drop-shadow(0 26px 30px rgb(14 21 47 / .3)); }
 .t-ctx { grid-column: span 2; background: var(--forest); border-color: var(--forest); }
-.t-ctx h3, .t-ctx svg.glifo { color: #fff; stroke: var(--sprout); }
 .t-ctx h3 { color: #fff; }
 .t-ctx p { color: #aeb8e0; }
+.t-ctx .rotulo { background: rgb(138 153 255 / .18); color: #c6cffd; }
+.t-ctx .arte { right: 0; bottom: 0; width: 100%; max-width: 330px; }
 .t-mais { grid-column: span 4; background: transparent; border: 1.5px dashed #aab1cc; box-shadow: none; }
-@media (max-width: 860px) { .t-web, .t-app, .t-ctx, .t-mais { grid-column: 1 / -1; min-height: 0; } }
+.t-mais .tile__texto { max-width: 40%; }
+.t-mais .rotulo { background: transparent; border: 1px dashed #aab1cc; color: var(--muted); }
+.t-mais .arte { right: 34px; bottom: 34px; width: min(50%, 360px); }
+@media (max-width: 860px) {
+  .t-web, .t-app, .t-ctx, .t-mais { grid-column: 1 / -1; min-height: 0; }
+  .tile .tile__texto { max-width: none; }
+  .tile .arte { position: relative; inset: auto; margin: 30px auto -34px; width: 100%; max-width: 440px; }
+  .t-app .arte { margin: 30px auto -190px; width: 184px; }
+  .t-ctx .arte { margin: 24px 0 -34px auto; }
+  .t-mais .arte { margin: 28px auto 0; }
+}
 
 /* produto no ar */
 .produto { background: var(--forest); color: #d6dcf5; position: relative; overflow: hidden; isolation: isolate; }
@@ -343,14 +362,51 @@ html.lenis, html.lenis body { height: auto; }
       <h2>Uma casa para <b>vários produtos.</b></h2>
       <p class="sec-lead">A Gênese é a empresa. Cada solução que ela constrói vira um produto, com cara e público próprios.</p>
       <div class="bento">
-        <article class="tile t-web"><h3>Web</h3><p>Soluções que abrem no navegador, no computador ou no celular, sem instalar nada.</p>
-          <div class="ico"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="28" rx="4"/><path d="M5 17h38M17 43h14M24 37v6"/></svg></div></article>
-        <article class="tile t-app"><h3>Aplicativo</h3><p>Para quem trabalha em movimento e precisa do produto à mão.</p>
-          <div class="ico"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 38h6"/></svg></div></article>
-        <article class="tile t-ctx"><h3>Contexto de mercado</h3><p>Notícias e mudanças do setor guiam o que é construído.</p>
-          <div class="ico"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="21" stroke-dasharray="2 5"/></svg></div></article>
-        <article class="tile t-mais"><h3>Mais produtos a caminho</h3><p>Novas soluções estão em desenvolvimento, uma para cada atividade. Quando estiverem prontas, entram aqui.</p>
-          <div class="ico"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" stroke-dasharray="3 6"/><path d="M24 15v18M15 24h18"/></svg></div></article>
+        <article class="tile t-web"><div class="tile__texto"><span class="rotulo">Web</span><h3>No navegador, em qualquer tela</h3><p>Soluções que abrem no navegador, no computador ou no celular, sem instalar nada.</p><div class="chips"><span>Computador</span><span>Celular</span><span>Sem instalar</span></div></div>
+          <svg class="arte" viewBox="0 0 440 300" aria-hidden="true">
+            <rect x="1" y="1" width="438" height="320" rx="18" fill="#fff" stroke="#c6d0fb"/>
+            <path d="M1 19a18 18 0 0 1 18-18h402a18 18 0 0 1 18 18v22H1z" fill="#f1f4ff"/>
+            <circle cx="24" cy="21" r="5" fill="#c6d0fb"/><circle cx="42" cy="21" r="5" fill="#c6d0fb"/><circle cx="60" cy="21" r="5" fill="#c6d0fb"/>
+            <rect x="92" y="11" width="200" height="20" rx="10" fill="#fff" stroke="#dde2f1"/>
+            <rect x="16" y="58" width="76" height="240" rx="12" fill="#f5f7fd"/>
+            <rect x="28" y="72" width="40" height="8" rx="4" fill="#0e152f"/><rect x="28" y="96" width="52" height="7" rx="3.5" fill="#cfd6ff"/><rect x="28" y="114" width="44" height="7" rx="3.5" fill="#dde2f1"/><rect x="28" y="132" width="50" height="7" rx="3.5" fill="#dde2f1"/>
+            <rect x="110" y="62" width="150" height="15" rx="7.5" fill="#0e152f"/>
+            <rect x="110" y="86" width="240" height="8" rx="4" fill="#dde2f1"/>
+            <rect x="110" y="112" width="98" height="64" rx="12" fill="#f5f7fd" stroke="#e3e7f7"/><rect x="122" y="126" width="34" height="7" rx="3.5" fill="#aab1cc"/><rect x="122" y="144" width="56" height="16" rx="5" fill="#3b4dff"/>
+            <rect x="218" y="112" width="98" height="64" rx="12" fill="#f5f7fd" stroke="#e3e7f7"/><rect x="230" y="126" width="34" height="7" rx="3.5" fill="#aab1cc"/><rect x="230" y="144" width="48" height="16" rx="5" fill="#0e152f"/>
+            <rect x="326" y="112" width="98" height="64" rx="12" fill="#f5f7fd" stroke="#e3e7f7"/><rect x="338" y="126" width="34" height="7" rx="3.5" fill="#aab1cc"/><rect x="338" y="144" width="52" height="16" rx="5" fill="#c9f24d"/>
+            <rect x="110" y="190" width="314" height="110" rx="12" fill="#f5f7fd" stroke="#e3e7f7"/>
+            <path d="M122 280 C150 262 160 276 190 250 S240 232 268 246 S330 214 412 222 V292 H122Z" fill="#3b4dff" fill-opacity=".14"/>
+            <path d="M122 280 C150 262 160 276 190 250 S240 232 268 246 S330 214 412 222" fill="none" stroke="#3b4dff" stroke-width="3" stroke-linecap="round"/>
+          </svg></article>
+        <article class="tile t-app"><div class="tile__texto"><span class="rotulo">Aplicativo</span><h3>À mão, em movimento</h3><p>Para quem trabalha na rua e precisa do produto no bolso.</p></div>
+          <svg class="arte" viewBox="0 0 184 380" aria-hidden="true">
+            <rect x="2" y="2" width="180" height="376" rx="36" fill="#0e152f"/>
+            <rect x="10" y="10" width="164" height="360" rx="29" fill="#f5f7fd"/>
+            <rect x="64" y="18" width="56" height="15" rx="7.5" fill="#0e152f"/>
+            <rect x="24" y="52" width="72" height="13" rx="6.5" fill="#0e152f"/><circle cx="152" cy="58" r="11" fill="#3b4dff"/>
+            <rect x="22" y="84" width="140" height="62" rx="15" fill="#fff" stroke="#e3e7f7"/><circle cx="46" cy="115" r="12" fill="#e6ebff"/><rect x="66" y="104" width="64" height="8" rx="4" fill="#0e152f"/><rect x="66" y="120" width="44" height="7" rx="3.5" fill="#cfd6ff"/>
+            <rect x="22" y="158" width="140" height="62" rx="15" fill="#fff" stroke="#e3e7f7"/><circle cx="46" cy="189" r="12" fill="#c9f24d"/><rect x="66" y="178" width="58" height="8" rx="4" fill="#0e152f"/><rect x="66" y="194" width="48" height="7" rx="3.5" fill="#cfd6ff"/>
+            <rect x="22" y="232" width="140" height="62" rx="15" fill="#fff" stroke="#e3e7f7"/><circle cx="46" cy="263" r="12" fill="#e6ebff"/><rect x="66" y="252" width="70" height="8" rx="4" fill="#0e152f"/><rect x="66" y="268" width="40" height="7" rx="3.5" fill="#cfd6ff"/>
+          </svg></article>
+        <article class="tile t-ctx"><div class="tile__texto"><span class="rotulo">Contexto</span><h3>Mercado no radar</h3><p>Notícias e mudanças do setor guiam o que é construído.</p></div>
+          <svg class="arte" viewBox="0 0 330 190" aria-hidden="true">
+            <g fill="none" stroke="#8a99ff"><circle cx="250" cy="122" r="34" stroke-opacity=".6" stroke-width="1.6"/><circle cx="250" cy="122" r="60" stroke-opacity=".34" stroke-width="1.4" stroke-dasharray="3 7" stroke-linecap="round"/><circle cx="250" cy="122" r="88" stroke-opacity=".2" stroke-width="1.2"/></g>
+            <circle cx="250" cy="122" r="8" fill="#8a99ff"/>
+            <g><circle cx="34" cy="96" r="4.5" fill="#8a99ff"/><rect x="50" y="92" width="118" height="8" rx="4" fill="#8a99ff" fill-opacity=".55"/><rect x="50" y="106" width="76" height="6" rx="3" fill="#8a99ff" fill-opacity=".25"/>
+            <circle cx="34" cy="136" r="4.5" fill="#8a99ff" fill-opacity=".6"/><rect x="50" y="132" width="100" height="8" rx="4" fill="#8a99ff" fill-opacity=".4"/><rect x="50" y="146" width="62" height="6" rx="3" fill="#8a99ff" fill-opacity=".2"/>
+            <circle cx="34" cy="176" r="4.5" fill="#8a99ff" fill-opacity=".35"/><rect x="50" y="172" width="124" height="8" rx="4" fill="#8a99ff" fill-opacity=".25"/></g>
+          </svg></article>
+        <article class="tile t-mais"><div class="tile__texto"><span class="rotulo">Em desenvolvimento</span><h3>Mais produtos a caminho</h3><p>Novas soluções estão sendo construídas, uma para cada atividade. Quando estiverem prontas, entram aqui.</p></div>
+          <svg class="arte" viewBox="0 0 360 130" aria-hidden="true">
+            <g fill="none" stroke="#aab1cc" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round">
+              <rect x="2" y="4" width="104" height="122" rx="18"/><rect x="128" y="4" width="104" height="122" rx="18" stroke-opacity=".6"/><rect x="254" y="4" width="104" height="122" rx="18" stroke-opacity=".3"/>
+            </g>
+            <g stroke="#3b4dff" stroke-width="2.4" stroke-linecap="round"><path d="M54 52v26M41 65h26"/></g>
+            <rect x="26" y="96" width="56" height="8" rx="4" fill="#aab1cc" fill-opacity=".5"/>
+            <rect x="152" y="52" width="56" height="8" rx="4" fill="#aab1cc" fill-opacity=".35"/><rect x="152" y="68" width="40" height="8" rx="4" fill="#aab1cc" fill-opacity=".25"/>
+            <rect x="278" y="52" width="56" height="8" rx="4" fill="#aab1cc" fill-opacity=".2"/><rect x="278" y="68" width="40" height="8" rx="4" fill="#aab1cc" fill-opacity=".15"/>
+          </svg></article>
       </div>
     </div>
   </section>
