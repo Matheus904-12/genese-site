@@ -118,7 +118,7 @@
     gsap.from('.futuro', { y: 30, opacity: 0, duration: 0.8, scrollTrigger: { trigger: '.futuro', start: 'top 92%' } });
 
     gsap.from('.faq-lado > *', { y: 34, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.faq-grid', start: 'top 80%' } });
-    gsap.from('details', { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.09, scrollTrigger: { trigger: '.faq', start: 'top 85%' } });
+    gsap.from('.faq details', { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.09, scrollTrigger: { trigger: '.faq', start: 'top 85%' } });
 
     gsap.from('.faixa-final', { y: 70, scale: 0.94, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.faixa-final', start: 'top 88%' } });
     gsap.fromTo('.faixa-final', { '--gl': '-110%' }, { '--gl': '-45%', ease: 'none', scrollTrigger: { trigger: '.faixa-final', start: 'top bottom', end: 'bottom 40%', scrub: true } });
