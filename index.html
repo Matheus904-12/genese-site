@@ -59,16 +59,16 @@ p { margin: 0 0 14px; }
 .nav a:hover { color: var(--forest); }
 .nav a:hover::after { transform: scaleX(1); }
 .menu { display: none; position: relative; }
-/* o menu é um <details>, então precisa anular as regras globais do FAQ (details/summary) */
+/* o menu é um <details>: anula as regras globais do FAQ e desenha o ícone em SVG */
 .menu, .menu:hover, .menu[open] { background: none; border: 0; border-radius: 0; box-shadow: none; }
-.menu summary { list-style: none; cursor: pointer; display: grid; place-items: center; justify-content: center; box-sizing: border-box; width: 44px; height: 44px; min-height: 0; padding: 0; gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); -webkit-tap-highlight-color: transparent; transition: border-color .2s ease, background .2s ease; }
+.menu summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 44px; height: 44px; min-height: 0; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--forest); -webkit-tap-highlight-color: transparent; transition: border-color .2s ease; }
 .menu summary::-webkit-details-marker { display: none; }
-.menu summary::after, .menu[open] summary::after { content: ""; flex: none; display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--forest); background-image: none; box-shadow: 0 -6px 0 var(--forest), 0 6px 0 var(--forest); transform: none; transition: box-shadow .2s ease, background-color .2s ease, transform .2s ease; }
+.menu summary::before, .menu summary::after, .menu[open] summary::after { content: none; display: none; }
+.menu summary svg { display: block; width: 22px; height: 22px; flex: none; }
+.menu summary .x { display: none; }
+.menu[open] summary .bars { display: none; }
+.menu[open] summary .x { display: block; }
 .menu[open] summary { border-color: var(--forest); }
-.menu[open] summary::after { box-shadow: none; transform: rotate(-45deg); }
-.menu summary::before { content: ""; position: absolute; width: 18px; height: 2px; border-radius: 2px; background: var(--forest); opacity: 0; transition: opacity .2s ease, transform .2s ease; }
-.menu[open] summary::before { opacity: 1; transform: rotate(45deg); }
-.menu summary { position: relative; }
 .menu summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
 .menu nav { position: absolute; right: 0; top: 52px; min-width: 230px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 8px; box-shadow: var(--shadow); display: grid; }
 .menu nav a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 10px; text-decoration: none; }
@@ -287,7 +287,10 @@ html.lenis, html.lenis body { height: auto; }
     <a class="btn btn--solid btn--sm" href="https://pontual-pre-venda.netlify.app">Ver o Pontual
       <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <details class="menu">
-      <summary aria-label="Abrir menu"></summary>
+      <summary aria-label="Abrir menu">
+        <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </summary>
       <nav aria-label="Seções (menu)">
         <a href="#como">Como funciona</a><a href="#contexto">Contexto</a><a href="#plataforma">Plataforma</a><a href="#produto">Produto no ar</a><a href="#faq">Perguntas</a>
         <a href="https://pontual-pre-venda.netlify.app"><strong>Ver o Pontual →</strong></a>
