@@ -61,7 +61,7 @@ p { margin: 0 0 14px; }
 .menu { display: none; position: relative; }
 /* o menu é um <details>, então precisa anular as regras globais do FAQ (details/summary) */
 .menu, .menu:hover, .menu[open] { background: none; border: 0; border-radius: 0; box-shadow: none; }
-.menu summary { list-style: none; cursor: pointer; display: grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; min-height: 0; padding: 0; gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); -webkit-tap-highlight-color: transparent; transition: border-color .2s ease, background .2s ease; }
+.menu summary { list-style: none; cursor: pointer; display: grid; place-items: center; justify-content: center; box-sizing: border-box; width: 44px; height: 44px; min-height: 0; padding: 0; gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); -webkit-tap-highlight-color: transparent; transition: border-color .2s ease, background .2s ease; }
 .menu summary::-webkit-details-marker { display: none; }
 .menu summary::after, .menu[open] summary::after { content: ""; flex: none; display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--forest); background-image: none; box-shadow: 0 -6px 0 var(--forest), 0 6px 0 var(--forest); transform: none; transition: box-shadow .2s ease, background-color .2s ease, transform .2s ease; }
 .menu[open] summary { border-color: var(--forest); }
